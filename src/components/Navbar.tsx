@@ -18,9 +18,9 @@ const Navbar = ({ brand, items, basePath }: NavbarProps) => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 industrial-gradient border-b border-navy-light/30 backdrop-blur-md">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
       <div className="container mx-auto flex items-center justify-between h-16 md:h-20 px-4">
-        <Link to={basePath} className="font-display text-xl md:text-2xl font-bold text-primary-foreground tracking-tight">
+        <Link to={basePath} className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight">
           {brand}
         </Link>
 
@@ -34,8 +34,8 @@ const Navbar = ({ brand, items, basePath }: NavbarProps) => {
                 to={item.path}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "bg-accent/20 text-accent"
-                    : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                    ? "text-primary bg-primary/10"
+                    : "text-foreground/70 hover:text-foreground hover:bg-gray-100"
                 }`}
               >
                 {item.label}
@@ -47,7 +47,7 @@ const Navbar = ({ brand, items, basePath }: NavbarProps) => {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-primary-foreground p-2"
+          className="md:hidden text-foreground p-2"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -55,13 +55,13 @@ const Navbar = ({ brand, items, basePath }: NavbarProps) => {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden industrial-gradient border-t border-navy-light/30 pb-4">
+        <div className="md:hidden bg-white border-t border-gray-200 pb-4">
           {items.map((item) => (
             <Link
               key={item.path}
               to={item.path}
               onClick={() => setOpen(false)}
-              className="block px-6 py-3 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/5 text-sm font-medium"
+              className="block px-6 py-3 text-foreground/70 hover:text-foreground hover:bg-gray-50 text-sm font-medium"
             >
               {item.label}
             </Link>
